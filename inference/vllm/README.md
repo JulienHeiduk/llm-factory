@@ -1,6 +1,6 @@
 # vLLM — High-Throughput Inference
 
-High-throughput LLM inference with [vLLM](https://docs.vllm.ai/). **The one tutorial in this repo that does not use Ollama** — vLLM loads `Qwen/Qwen2.5-7B-Instruct` straight from HuggingFace.
+High-throughput LLM inference with [vLLM](https://docs.vllm.ai/). **This tutorial does not use Ollama** — vLLM loads `Qwen/Qwen2.5-7B-Instruct` straight from HuggingFace.
 
 > Requires an NVIDIA GPU (~16 GB VRAM for 7B in float16). It will not run on macOS.
 

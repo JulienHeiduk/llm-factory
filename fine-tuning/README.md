@@ -1,10 +1,16 @@
 # Fine-Tuning
 
-Fine-tuning scripts and configs. **No tutorials here yet.**
+Teaching an existing model a new behaviour by training it on examples.
 
-Planned ground: LoRA / QLoRA adapters, dataset preparation, PEFT training loops, and merging adapters back into a base model for serving.
+## Tutorials
 
-## Layout to follow
+| Folder | What it covers | Install |
+|---|---|---|
+| [`lora/`](lora/) | LoRA from scratch, then with PEFT and TRL: baseline, training, evaluation, merging, choosing the rank | `uv sync --group lora` |
+
+Planned ground: QLoRA for larger models, dataset preparation, and serving adapters.
+
+## Layout
 
 ```
 fine-tuning/<tutorial>/
