@@ -4,6 +4,11 @@ vLLM Tutorial (using Qwen2.5-7B)
 Requirements: uv pip install vllm   (Linux + NVIDIA only, so it is not in uv.lock)
 Model: Qwen/Qwen2.5-7B-Instruct (downloaded from HuggingFace on first run)
 Hardware: NVIDIA GPU with ~16 GB VRAM
+Platform: Linux only — vLLM does not support Windows natively.
+          On Windows, run this script inside WSL2 or Docker:
+              wsl
+              uv pip install vllm
+              uv run python inference/vllm/scripts/vllm_tutorial.py
 
 Sections 1-4 and 7 use offline inference (no server needed).
 Sections 5-6 require a running vLLM server:

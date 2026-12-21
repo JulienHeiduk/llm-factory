@@ -142,6 +142,7 @@ uv run python inference/vllm/scripts/vllm_tutorial.py
 ```
 
 > Requires an NVIDIA GPU (~16 GB VRAM for 7B in float16). vLLM loads models directly from HuggingFace — no Ollama needed.
+> **Linux only** — on Windows, run inside WSL2 or Docker (see notebook for details).
 
 ### Pydantic
 
