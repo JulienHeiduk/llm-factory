@@ -58,6 +58,16 @@ deepeval = [
     "deepeval>=4.1",
 ]
 
+# Trains Qwen2.5-0.5B directly from HuggingFace, no Ollama. On Windows, PyPI only
+# ships a CPU build of torch: see fine-tuning/lora/README.md for the CUDA one.
+lora = [
+    "torch>=2.6",
+    "transformers>=5.0",
+    "peft>=0.18",
+    "trl>=1.0",
+    "datasets>=4.0",
+]
+
 [tool.uv]
 package = false                  # a workspace of tutorials, not an installable library
 default-groups = ["notebook"]

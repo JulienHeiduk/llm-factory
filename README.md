@@ -19,6 +19,7 @@ uv sync
 uv sync --group langchain
 uv sync --group ragas
 uv sync --group deepeval
+uv sync --group lora
 ```
 
 `uv sync` alone is enough for the **Pydantic** tutorial — `openai` and `pydantic[email]` are base dependencies.
@@ -52,7 +53,8 @@ llm-factory/
 │   ├── pydantic/
 │   └── vllm/
 ├── deployment/           # Serving, APIs, containerization      (empty)
-├── fine-tuning/          # Fine-tuning scripts and configs      (empty)
+├── fine-tuning/          # Training models on new tasks
+│   └── lora/
 ├── quantization/         # Model compression experiments        (empty)
 ├── data/
 │   ├── raw/              # Raw datasets
@@ -157,6 +159,24 @@ The through-line: schema-guided decoding constrains the **shape** of the output,
 uv sync                  # base dependencies are all this tutorial needs
 uv run python inference/pydantic/scripts/pydantic_tutorial.py
 ```
+
+## Fine-Tuning
+
+Teaching an existing model a new behaviour — see [`fine-tuning/`](fine-tuning/).
+
+### LoRA
+
+Fine-tune Qwen2.5-0.5B with [PEFT](https://huggingface.co/docs/peft) and [TRL](https://huggingface.co/docs/trl) to route support tickets. Covers LoRA from scratch, baselines, training, before/after evaluation, merging, and choosing the rank.
+
+- Notebook: [`fine-tuning/lora/notebooks/lora-tutorial.ipynb`](fine-tuning/lora/notebooks/lora-tutorial.ipynb)
+- Script: [`fine-tuning/lora/scripts/lora_tutorial.py`](fine-tuning/lora/scripts/lora_tutorial.py)
+
+```bash
+uv sync --group lora
+uv run python fine-tuning/lora/scripts/lora_tutorial.py
+```
+
+> Loads the model from HuggingFace — no Ollama needed. On Windows, torch needs one extra step to use the GPU: see the [tutorial README](fine-tuning/lora/README.md#how-to-run).
 
 ## Adding a tutorial
 
