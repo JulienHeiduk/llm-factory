@@ -20,6 +20,7 @@ uv sync --group langchain
 uv sync --group ragas
 uv sync --group deepeval
 uv sync --group lora
+uv sync --group qlora
 ```
 
 `uv sync` alone is enough for the **Pydantic** tutorial — `openai` and `pydantic[email]` are base dependencies.
@@ -54,7 +55,8 @@ llm-factory/
 │   └── vllm/
 ├── deployment/           # Serving, APIs, containerization      (empty)
 ├── fine-tuning/          # Training models on new tasks
-│   └── lora/
+│   ├── lora/
+│   └── qlora/
 ├── quantization/         # Model compression experiments        (empty)
 ├── data/
 │   ├── raw/              # Raw datasets
@@ -178,6 +180,20 @@ uv run python fine-tuning/lora/scripts/lora_tutorial.py
 ```
 
 > Loads the model from HuggingFace — no Ollama needed. On Windows, torch needs one extra step to use the GPU: see the [tutorial README](fine-tuning/lora/README.md#how-to-run).
+
+### QLoRA
+
+Train the same adapter on a 4-bit base model, and compare it with LoRA on the same data: training time, memory and quality. Includes what happens when the adapter is moved to a 16-bit base.
+
+- Notebook: [`fine-tuning/qlora/notebooks/qlora-tutorial.ipynb`](fine-tuning/qlora/notebooks/qlora-tutorial.ipynb)
+- Script: [`fine-tuning/qlora/scripts/qlora_tutorial.py`](fine-tuning/qlora/scripts/qlora_tutorial.py)
+
+```bash
+uv sync --group qlora
+uv run python fine-tuning/qlora/scripts/qlora_tutorial.py
+```
+
+> Requires an NVIDIA GPU (~5 GB of free VRAM). On Windows, follow the [tutorial README](fine-tuning/qlora/README.md#how-to-run) to use the GPU.
 
 ## Adding a tutorial
 

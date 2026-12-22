@@ -7,8 +7,9 @@ Teaching an existing model a new behaviour by training it on examples.
 | Folder | What it covers | Install |
 |---|---|---|
 | [`lora/`](lora/) | LoRA from scratch, then with PEFT and TRL: baseline, training, evaluation, merging, choosing the rank | `uv sync --group lora` |
+| [`qlora/`](qlora/) | The same adapter on a 4-bit base, benchmarked against LoRA for time, memory and quality | `uv sync --group qlora` |
 
-Planned ground: QLoRA for larger models, dataset preparation, and serving adapters.
+Planned ground: dataset preparation, and serving adapters.
 
 ## Layout
 

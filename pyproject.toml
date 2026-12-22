@@ -68,6 +68,12 @@ lora = [
     "datasets>=4.0",
 ]
 
+# The lora group plus 4-bit loading. Same CUDA note for Windows as above.
+qlora = [
+    { include-group = "lora" },
+    "bitsandbytes>=0.46",
+]
+
 [tool.uv]
 package = false                  # a workspace of tutorials, not an installable library
 default-groups = ["notebook"]
