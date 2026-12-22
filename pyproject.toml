@@ -74,6 +74,11 @@ qlora = [
     "bitsandbytes>=0.46",
 ]
 
+# Prompt tuning needs nothing new, but it benchmarks against QLoRA, so it reuses that group.
+prompt-tuning = [
+    { include-group = "qlora" },
+]
+
 [tool.uv]
 package = false                  # a workspace of tutorials, not an installable library
 default-groups = ["notebook"]

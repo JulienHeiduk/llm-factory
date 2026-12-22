@@ -2086,6 +2086,14 @@ notebook = [
     { name = "ipykernel" },
     { name = "jupyterlab" },
 ]
+prompt-tuning = [
+    { name = "bitsandbytes" },
+    { name = "datasets" },
+    { name = "peft" },
+    { name = "torch" },
+    { name = "transformers" },
+    { name = "trl" },
+]
 qlora = [
     { name = "bitsandbytes" },
     { name = "datasets" },
@@ -2134,6 +2142,14 @@ lora = [
 notebook = [
     { name = "ipykernel", specifier = ">=6.29" },
     { name = "jupyterlab", specifier = ">=4.2" },
+]
+prompt-tuning = [
+    { name = "bitsandbytes", specifier = ">=0.46" },
+    { name = "datasets", specifier = ">=4.0" },
+    { name = "peft", specifier = ">=0.18" },
+    { name = "torch", specifier = ">=2.6" },
+    { name = "transformers", specifier = ">=5.0" },
+    { name = "trl", specifier = ">=1.0" },
 ]
 qlora = [
     { name = "bitsandbytes", specifier = ">=0.46" },

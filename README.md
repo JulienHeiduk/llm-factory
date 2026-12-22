@@ -21,6 +21,7 @@ uv sync --group ragas
 uv sync --group deepeval
 uv sync --group lora
 uv sync --group qlora
+uv sync --group prompt-tuning
 ```
 
 `uv sync` alone is enough for the **Pydantic** tutorial — `openai` and `pydantic[email]` are base dependencies.
@@ -56,7 +57,8 @@ llm-factory/
 ├── deployment/           # Serving, APIs, containerization      (empty)
 ├── fine-tuning/          # Training models on new tasks
 │   ├── lora/
-│   └── qlora/
+│   ├── qlora/
+│   └── prompt-tuning/
 ├── quantization/         # Model compression experiments        (empty)
 ├── data/
 │   ├── raw/              # Raw datasets
@@ -194,6 +196,20 @@ uv run python fine-tuning/qlora/scripts/qlora_tutorial.py
 ```
 
 > Requires an NVIDIA GPU (~5 GB of free VRAM). On Windows, follow the [tutorial README](fine-tuning/qlora/README.md#how-to-run) to use the GPU.
+
+### Prompt Tuning
+
+Freeze the whole model and train only 20 virtual tokens placed in front of the prompt. Benchmarked against LoRA and QLoRA on the same data: training time, memory and quality.
+
+- Notebook: [`fine-tuning/prompt-tuning/notebooks/prompt-tuning-tutorial.ipynb`](fine-tuning/prompt-tuning/notebooks/prompt-tuning-tutorial.ipynb)
+- Script: [`fine-tuning/prompt-tuning/scripts/prompt_tuning_tutorial.py`](fine-tuning/prompt-tuning/scripts/prompt_tuning_tutorial.py)
+
+```bash
+uv sync --group prompt-tuning
+uv run python fine-tuning/prompt-tuning/scripts/prompt_tuning_tutorial.py
+```
+
+> Requires an NVIDIA GPU (~5 GB of free VRAM). On Windows, follow the [tutorial README](fine-tuning/prompt-tuning/README.md#how-to-run) to use the GPU.
 
 ## Adding a tutorial
 
